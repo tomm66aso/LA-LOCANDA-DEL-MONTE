@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<!--
+  La Locanda del Monte — v2 (galleria, mappa, form prenotazione)
+  ---------------------------------------------------------------
+  DEPLOY VERCEL:
+    A) Drag & drop questa cartella su vercel.com → New Project
+    B) GitHub: git init + push, poi Import Project su Vercel
+       (Framework preset: "Other" — nessun build step)
+
+  FOTO: i blocchi .photo-slot usano gradienti CSS come placeholder.
+  Per aggiungere le foto reali, in styles.css cerca le classi
+  .photo--* e aggiungi:  background-image: url('assets/nomefile.jpg');
+
+  FORM: usa Formspree (gratis fino a 50 invii/mese).
+  1. Crea account su formspree.io
+  2. Crea un nuovo Form → copia l'ID
+  3. In script.js cerca FORMSPREE_ID e sostituisci con il tuo ID
+-->
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Locanda del Monte — Cucina ligure sopra Genova</title>
+  <meta name="description" content="Ristorante La Locanda del Monte: cucina ligure e vista panoramica a 180° su Genova e il mare, accanto al Santuario di Nostra Signora del Monte. Prenota un tavolo." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..600&family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- ================================================================
+     NAV
+     ================================================================ -->
+<header class="nav" id="nav">
+  <a href="#top" class="nav__brand" aria-label="La Locanda del Monte">
+    <span class="nav__mark" aria-hidden="true">
+      <svg viewBox="0 0 32 32" width="26" height="26">
+        <path d="M16 2 L26 13 L26 30 L6 30 L6 13 Z" fill="none" stroke="currentColor" stroke-width="1.7"/>
+        <path d="M16 7 L16 22 M11 12 L21 12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+        <circle cx="16" cy="26" r="1.7" fill="currentColor"/>
+      </svg>
+    </span>
+    <span class="nav__name">La Locanda<em>del Monte</em></span>
+  </a>
+
+  <nav class="nav__links" id="navLinks" aria-label="Navigazione principale">
+    <a href="#locanda">La Locanda</a>
+    <a href="#galleria">Galleria</a>
+    <a href="#menu">Menù</a>
+    <a href="#eventi">Eventi</a>
+    <a href="#prenota" class="nav__cta">Prenota</a>
+  </nav>
+
+  <button class="nav__burger" id="navBurger" aria-label="Apri menù" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<!-- ================================================================
+     HERO
+     ================================================================ -->
+<section class="hero" id="top">
+  <div class="hero__sky"></div>
+  <div class="hero__sun" aria-hidden="true"></div>
+  <div class="hero__grain" aria-hidden="true"></div>
+
+  <svg class="hero__scene" viewBox="0 0 1440 620" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <!-- colline lontane -->
+    <g class="scene-layer" data-depth="5">
+      <path d="M0 468 Q 240 380 460 428 T 940 408 T 1440 448 L1440 620 L0 620 Z" fill="#7e8385" opacity=".3"/>
+    </g>
+    <!-- mare -->
+    <g class="scene-layer" data-depth="3">
+      <path d="M0 480 Q 360 468 720 478 T 1440 476 L1440 620 L0 620 Z" fill="#3d5a63" opacity=".6"/>
+      <path d="M0 480 Q 360 468 720 478 T 1440 476" fill="none" stroke="#e9b25c" stroke-width="2.5" opacity=".45"/>
+    </g>
+    <!-- città — tetti -->
+    <g class="scene-layer" data-depth="12">
+      <g fill="#9a4f33" opacity=".92">
+        <rect x="50"  y="500" width="68" height="120"/><rect x="130" y="476" width="56" height="144"/>
+        <rect x="200" y="512" width="78" height="108"/><rect x="292" y="488" width="60" height="132"/>
+        <rect x="365" y="520" width="90" height="100"/><rect x="468" y="496" width="64" height="124"/>
+        <rect x="550" y="524" width="76" height="96"/> <rect x="976" y="514" width="82" height="106"/>
+        <rect x="1074" y="492" width="58" height="128"/><rect x="1146" y="518" width="94" height="102"/>
+        <rect x="1254" y="498" width="62" height="122"/><rect x="1330" y="520" width="84" height="100"/>
+      </g>
+      <g fill="#bd6a44" opacity=".95">
+        <path d="M50 500 l34-25 34 25Z"/><path d="M130 476 l28-21 28 21Z"/>
+        <path d="M292 488 l30-23 30 23Z"/><path d="M468 496 l32-24 32 24Z"/>
+        <path d="M1074 492 l29-22 29 22Z"/><path d="M1254 498 l31-24 31 24Z"/>
+      </g>
+      <g fill="#f4c25e" opacity=".82">
+        <rect x="148" y="498" width="9" height="13"/><rect x="166" y="498" width="9" height="13"/>
+        <rect x="148" y="526" width="9" height="13"/><rect x="166" y="526" width="9" height="13"/>
+        <rect x="308" y="510" width="9" height="13"/><rect x="326" y="510" width="9" height="13"/>
+        <rect x="1090" y="514" width="9" height="13"/><rect x="1108" y="514" width="9" height="13"/>
+        <rect x="1270" y="520" width="9" height="13"/><rect x="1288" y="520" width="9" height="13"/>
+      </g>
+    </g>
+    <!-- Santuario -->
+    <g class="scene-layer scene-sanctuary" data-depth="17">
+      <rect x="645" y="422" width="192" height="198" fill="#f0e4c8"/>
+      <path d="M645 422 L741 358 L837 422 Z" fill="#d8c79e"/>
+      <rect x="837" y="318" width="60" height="302" fill="#ead9b4"/>
+      <path d="M837 318 L867 284 L897 318 Z" fill="#9a4f33"/>
+      <rect x="851" y="354" width="32" height="46" rx="16" fill="#2f2a22"/>
+      <rect x="851" y="414" width="32" height="46" rx="16" fill="#2f2a22"/>
+      <line x1="867" y1="284" x2="867" y2="262" stroke="#2f2a22" stroke-width="3.5"/>
+      <line x1="857" y1="274" x2="877" y2="274" stroke="#2f2a22" stroke-width="3.5"/>
+      <circle cx="741" cy="434" r="18" fill="none" stroke="#bd6a44" stroke-width="3.5"/>
+      <path d="M714 560 q27-54 54 0Z" fill="#7d4129"/>
+      <rect x="666" y="468" width="21" height="42" rx="10.5" fill="#caa873"/>
+      <rect x="795" y="468" width="21" height="42" rx="10.5" fill="#caa873"/>
+    </g>
+    <!-- pini -->
+    <g class="scene-layer scene-foreground" data-depth="27">
+      <path d="M100 620 q-8-122 6-152 q72 36 98 72 q-44-8-62 4 q42 12 58 32 q-52-2-100 44Z" fill="#303d2a"/>
+      <path d="M1340 620 q8-112-6-142 q-66 32-90 66 q40-6 58 6 q-40 12-54 28 q48 0 92 42Z" fill="#303d2a"/>
+    </g>
+  </svg>
+
+  <div class="hero__inner">
+    <p class="hero__eyebrow" data-anim="1">Genova · Santuario di Nostra Signora del Monte</p>
+    <h1 class="hero__title">
+      <span data-anim="2">Cucina ligure</span>
+      <span data-anim="3"><em>sospesa</em> sopra la città</span>
+    </h1>
+    <p class="hero__lead" data-anim="4">
+      Un balcone a 180° su Genova e sul mare. Piatti del giorno secondo il mercato,
+      aperitivo al tramonto sul sagrato, la calma della collina.
+    </p>
+    <div class="hero__actions" data-anim="5">
+      <a href="#prenota" class="btn btn--solid">Prenota un tavolo</a>
+      <a href="#menu" class="btn btn--ghost">Scopri il menù</a>
+    </div>
+    <div class="hero__meta" data-anim="6">
+      <span class="stars" aria-label="4,4 stelle su 5">★★★★<span class="stars__half">★</span></span>
+      <span>4,4 · oltre 850 recensioni Google</span>
+    </div>
+  </div>
+
+  <a href="#locanda" class="hero__scroll" aria-label="Scorri verso il basso"><span></span></a>
+</section>
+
+<!-- ================================================================
+     LA LOCANDA
+     ================================================================ -->
+<section class="story" id="locanda">
+  <div class="story__grid container">
+    <div class="story__text reveal">
+      <p class="kicker">La Locanda</p>
+      <h2>Si sale per le creuze, e la città resta sotto.</h2>
+      <p>La Locanda del Monte vive accanto al Santuario di Nostra Signora del Monte, dove il quartiere di San Fruttuoso lascia spazio agli ulivi e al silenzio. La strada è ripida e stretta — chi conosce Genova lo sa — ma in cima aspetta una sala con vista sul mare e una cucina genuina.</p>
+      <p>Gestita da fratello e sorella, la Locanda propone un menù che si riscrive ogni giorno: pochi piatti, scelti sul mercato, di terra e di mare. Tradizione ligure e qualche idea in più, accompagnate da vini con abbinamenti consigliati.</p>
+      <ul class="story__points">
+        <li><strong>Cucina ligure</strong> · menù del giorno secondo stagione</li>
+        <li><strong>Vista 180°</strong> · città, mare e collina dalla stessa sala</li>
+        <li><strong>Per le famiglie</strong> · area gioco in stile montessoriano</li>
+        <li><strong>Parcheggio privato</strong> · aperitivo all'aperto sul sagrato</li>
+      </ul>
+    </div>
+    <figure class="story__quote reveal" style="--d:.1s">
+      <div class="photo-slot photo--interior" role="img" aria-label="Sala interna della Locanda"></div>
+      <blockquote>
+        "Vista spettacolare da qualunque parte volgi lo sguardo. La sala gode di un panorama a 180° sulla città e sul mare."
+        <cite>— dalla voce degli ospiti</cite>
+      </blockquote>
+    </figure>
+  </div>
+</section>
+
+<!-- ================================================================
+     PANORAMA band
+     ================================================================ -->
+<section class="panorama" id="panorama">
+  <div class="panorama__sky" aria-hidden="true"></div>
+  <svg class="panorama__ridge" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 200 L0 118 Q 220 58 460 94 T 920 78 T 1440 108 L1440 200 Z" fill="currentColor"/>
+  </svg>
+  <div class="panorama__inner reveal">
+    <p class="kicker kicker--light">Il Panorama</p>
+    <h2>L'ora d'oro è il piatto forte.</h2>
+    <p class="panorama__lead">Quando il sole scende dietro Genova, il sagrato del Santuario diventa il posto migliore della città per un aperitivo. In estate si cena all'aperto con il porto che si accende lentamente in lontananza.</p>
+    <div class="panorama__stats">
+      <div><span class="num">180°</span><span class="lbl">vista su città e mare</span></div>
+      <div><span class="num">350<small>m</small></span><span class="lbl">sopra il livello del mare</span></div>
+      <div><span class="num">1850</span><span class="lbl">anno del Santuario</span></div>
+    </div>
+  </div>
+  <svg class="panorama__ridge panorama__ridge--bottom" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 0 L0 90 Q 360 160 720 120 T 1440 100 L1440 0 Z" fill="currentColor"/>
+  </svg>
+</section>
+
+<!-- ================================================================
+     GALLERIA FOTO
+     ================================================================ -->
+<section class="gallery" id="galleria">
+  <div class="gallery__head container reveal">
+    <p class="kicker">Galleria</p>
+    <h2>Un assaggio di Locanda.</h2>
+  </div>
+  <div class="gallery__grid container">
+    <div class="gallery__item gallery__item--wide reveal" style="--d:0s">
+      <div class="photo-slot photo--view" role="img" aria-label="Panorama di Genova dal ristorante">
+        <span class="photo-tag">Panorama</span>
+      </div>
+    </div>
+    <div class="gallery__item reveal" style="--d:.06s">
+      <div class="photo-slot photo--food1" role="img" aria-label="Trenette al pesto genovese">
+        <span class="photo-tag">Cucina ligure</span>
+      </div>
+    </div>
+    <div class="gallery__item reveal" style="--d:.12s">
+      <div class="photo-slot photo--food2" role="img" aria-label="Fritto misto di paranza">
+        <span class="photo-tag">Fritto di paranza</span>
+      </div>
+    </div>
+    <div class="gallery__item reveal" style="--d:.06s">
+      <div class="photo-slot photo--outdoor" role="img" aria-label="Tavoli all'aperto sul sagrato">
+        <span class="photo-tag">Aperitivo sul sagrato</span>
+      </div>
+    </div>
+    <div class="gallery__item gallery__item--tall reveal" style="--d:.12s">
+      <div class="photo-slot photo--sala" role="img" aria-label="La sala con vista su Genova">
+        <span class="photo-tag">La sala</span>
+      </div>
+    </div>
+    <div class="gallery__item reveal" style="--d:.18s">
+      <div class="photo-slot photo--dolce" role="img" aria-label="Tiramisù della casa">
+        <span class="photo-tag">I dolci</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     MENÙ
+     ================================================================ -->
+<section class="menu" id="menu">
+  <div class="menu__head container reveal">
+    <p class="kicker">Il Menù</p>
+    <h2>Pochi piatti, scelti ogni mattina.</h2>
+    <p class="menu__note">Il menù cambia ogni giorno secondo il mercato e la stagione. Quella che segue è una selezione rappresentativa della cucina della Locanda.</p>
+  </div>
+  <div class="menu__cols container">
+    <div class="menu__card reveal">
+      <h3>Antipasti &amp; Fritti</h3>
+      <ul class="dishes">
+        <li><span class="dish__name">Focaccette fritte di San Fruttuoso</span><span class="dish__dots"></span><span class="dish__price">9</span></li>
+        <li><span class="dish__name">Acciughe del Mar Ligure, fritte e marinate</span><span class="dish__dots"></span><span class="dish__price">12</span></li>
+        <li><span class="dish__name">Fritto di paranza e verdure dell'orto</span><span class="dish__dots"></span><span class="dish__price">16</span></li>
+        <li><span class="dish__name">Tagliere: salumi e formaggi liguri</span><span class="dish__dots"></span><span class="dish__price">14</span></li>
+      </ul>
+    </div>
+    <div class="menu__card reveal" style="--d:.08s">
+      <h3>Primi</h3>
+      <ul class="dishes">
+        <li><span class="dish__name">Trenette al pesto, fagiolini e patate</span><span class="dish__dots"></span><span class="dish__price">14</span></li>
+        <li><span class="dish__name">Ravioli di magro al tocco</span><span class="dish__dots"></span><span class="dish__price">15</span></li>
+        <li><span class="dish__name">Gnocchi di patate quarantine, ragù bianco</span><span class="dish__dots"></span><span class="dish__price">14</span></li>
+        <li><span class="dish__name">Risotto del giorno secondo mercato</span><span class="dish__dots"></span><span class="dish__price">16</span></li>
+      </ul>
+    </div>
+    <div class="menu__card reveal" style="--d:.16s">
+      <h3>Secondi</h3>
+      <ul class="dishes">
+        <li><span class="dish__name">Branzino, pesche e pancetta croccante</span><span class="dish__dots"></span><span class="dish__price">22</span></li>
+        <li><span class="dish__name">Pesce del giorno secondo il pescato</span><span class="dish__dots"></span><span class="dish__price">24</span></li>
+        <li><span class="dish__name">Coniglio alla ligure, taggiasche e pinoli</span><span class="dish__dots"></span><span class="dish__price">19</span></li>
+        <li><span class="dish__name">Verdure ripiene alla genovese</span><span class="dish__dots"></span><span class="dish__price">15</span></li>
+      </ul>
+    </div>
+    <div class="menu__card reveal" style="--d:.24s">
+      <h3>Dolci</h3>
+      <ul class="dishes">
+        <li><span class="dish__name">Crumble di mele e gelato alla vaniglia</span><span class="dish__dots"></span><span class="dish__price">8</span></li>
+        <li><span class="dish__name">Tiramisù della casa</span><span class="dish__dots"></span><span class="dish__price">7</span></li>
+        <li><span class="dish__name">Gelato artigianale</span><span class="dish__dots"></span><span class="dish__price">6</span></li>
+      </ul>
+      <p class="menu__aperitivo"><strong>Aperitivo al tramonto</strong> · calice di vino o cocktail con stuzzichini liguri sul sagrato — su prenotazione.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     EVENTI
+     ================================================================ -->
+<section class="events" id="eventi">
+  <div class="events__grid container">
+    <div class="photo-slot photo--event reveal" role="img" aria-label="Tavola allestita per cerimonia"></div>
+    <div class="events__text reveal" style="--d:.1s">
+      <p class="kicker">Eventi &amp; Cerimonie</p>
+      <h2>La vostra festa, con Genova come sfondo.</h2>
+      <p>Matrimoni, battesimi, comunioni, compleanni e cene aziendali: la Locanda accoglie i grandi momenti con menù costruiti insieme a voi, attenzione alle intolleranze e aperitivo all'aperto davanti al Santuario.</p>
+      <div class="events__list">
+        <div><span>01</span><p>Menù su misura, pensato con lo chef</p></div>
+        <div><span>02</span><p>Aperitivo sul sagrato con vista al tramonto</p></div>
+        <div><span>03</span><p>Area gioco per i più piccoli, sempre disponibile</p></div>
+        <div><span>04</span><p>Parcheggio privato e sala riservata</p></div>
+      </div>
+      <a href="#prenota" class="btn btn--solid">Richiedi un preventivo</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     FORM PRENOTAZIONE
+     ================================================================ -->
+<section class="booking" id="prenota">
+  <div class="booking__inner container">
+    <div class="booking__intro reveal">
+      <p class="kicker kicker--light">Prenota</p>
+      <h2>Riserva il tuo tavolo<br/>sopra Genova.</h2>
+      <p>Compila il modulo oppure chiamaci direttamente. La prenotazione è consigliata, soprattutto nel fine settimana e per gruppi.</p>
+      <div class="booking__direct">
+        <a href="tel:+390104044678" class="booking__phone">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.63A2 2 0 012 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+          +39 010 404 4678
+        </a>
+        <a href="tel:+393927000728" class="booking__phone booking__phone--sm">+39 392 700 0728</a>
+      </div>
+    </div>
+
+    <form class="booking__form reveal" id="bookingForm" novalidate style="--d:.1s" aria-label="Modulo di prenotazione">
+      <div class="form-row form-row--2">
+        <div class="field">
+          <label for="f-nome">Nome e Cognome <span aria-hidden="true">*</span></label>
+          <input type="text" id="f-nome" name="nome" autocomplete="name" required placeholder="Mario Rossi"/>
+        </div>
+        <div class="field">
+          <label for="f-email">Email <span aria-hidden="true">*</span></label>
+          <input type="email" id="f-email" name="email" autocomplete="email" required placeholder="mario@email.it"/>
+        </div>
+      </div>
+      <div class="form-row form-row--2">
+        <div class="field">
+          <label for="f-tel">Telefono</label>
+          <input type="tel" id="f-tel" name="telefono" autocomplete="tel" placeholder="+39 010 …"/>
+        </div>
+        <div class="field">
+          <label for="f-ospiti">Numero ospiti <span aria-hidden="true">*</span></label>
+          <select id="f-ospiti" name="ospiti" required>
+            <option value="">Seleziona…</option>
+            <option>1 – 2 persone</option>
+            <option>3 – 4 persone</option>
+            <option>5 – 6 persone</option>
+            <option>7 – 10 persone</option>
+            <option>Più di 10</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row form-row--2">
+        <div class="field">
+          <label for="f-data">Data <span aria-hidden="true">*</span></label>
+          <input type="date" id="f-data" name="data" required/>
+        </div>
+        <div class="field">
+          <label for="f-ora">Orario preferito <span aria-hidden="true">*</span></label>
+          <select id="f-ora" name="orario" required>
+            <option value="">Seleziona…</option>
+            <optgroup label="Pranzo (Sab – Dom)">
+              <option>12:30</option>
+              <option>13:00</option>
+              <option>13:30</option>
+            </optgroup>
+            <optgroup label="Cena">
+              <option>19:00</option>
+              <option>19:30</option>
+              <option>20:00</option>
+              <option>20:30</option>
+              <option>21:00</option>
+            </optgroup>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label for="f-occasione">Occasione speciale</label>
+          <select id="f-occasione" name="occasione">
+            <option value="">Nessuna in particolare</option>
+            <option>Compleanno</option>
+            <option>Anniversario</option>
+            <option>Matrimonio / fidanzamento</option>
+            <option>Battesimo / cerimonia</option>
+            <option>Cena di lavoro / aziendale</option>
+            <option>Altro</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label for="f-note">Note o richieste speciali</label>
+          <textarea id="f-note" name="note" rows="4" placeholder="Allergie, intolleranze, seggiolone, tavolo all'aperto…"></textarea>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field field--check">
+          <input type="checkbox" id="f-privacy" name="privacy" required/>
+          <label for="f-privacy">Ho letto e accetto la <a href="#" class="form-link">Privacy Policy</a> e acconsento al trattamento dei dati per la gestione della prenotazione. <span aria-hidden="true">*</span></label>
+        </div>
+      </div>
+      <div class="form__errors" id="formErrors" role="alert" aria-live="polite"></div>
+      <button type="submit" class="btn btn--solid form__submit" id="formSubmit">
+        <span class="form__submit-text">Invia richiesta</span>
+        <span class="form__submit-loading" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2.5" fill="none" opacity=".25"/><path d="M12 2a10 10 0 0110 10" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+          Invio in corso…
+        </span>
+      </button>
+      <div class="form__success" id="formSuccess" role="status" aria-live="polite">
+        <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        <strong>Richiesta inviata!</strong>
+        <p>Ti ricontatteremo entro 24 ore per confermare il tavolo. A presto in Locanda!</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ================================================================
+     CONTATTI + MAPPA
+     ================================================================ -->
+<section class="contact" id="contatti">
+  <div class="contact__inner container">
+    <div class="contact__left">
+      <div class="map-wrap reveal">
+        <!-- Mappa Google Maps (no API key) — mostra satellite e strade -->
+        <iframe
+          title="Mappa La Locanda del Monte, Genova"
+          src="https://maps.google.com/maps?q=44.4126501,8.9633279&z=16&output=embed&hl=it"
+          width="100%" height="100%"
+          style="border:0"
+          allowfullscreen
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+    <div class="contact__right">
+      <div class="info-card reveal">
+        <h3>Orari</h3>
+        <ul class="hours">
+          <li><span>Lunedì</span><em class="closed">Chiuso</em></li>
+          <li><span>Martedì</span><em class="closed">Chiuso</em></li>
+          <li><span>Mer — Ven</span><em>18:30 – 23:00</em></li>
+          <li><span>Sabato</span><em>12:00 – 15:00 · 18:30 – 23:00</em></li>
+          <li><span>Domenica</span><em>12:00 – 15:00 · 18:30 – 23:00</em></li>
+        </ul>
+        <p class="info-card__fine">Orari indicativi — conferma al momento della prenotazione.</p>
+      </div>
+      <div class="info-card reveal" style="--d:.08s">
+        <h3>Come arrivare</h3>
+        <address class="info-card__addr">
+          Salita Nuova di Nostra Signora del Monte 13<br/>
+          16143 Genova (GE) — San Fruttuoso
+        </address>
+        <p class="info-card__fine">Strada ripida e stretta: seguire le indicazioni per il Santuario. Parcheggio privato disponibile.</p>
+        <a class="info-card__link" href="https://www.google.com/maps/dir/?api=1&destination=44.4126501,8.9633279" target="_blank" rel="noopener noreferrer">
+          Indicazioni stradali →
+        </a>
+      </div>
+      <div class="info-card info-card--accent reveal" style="--d:.16s">
+        <h3>Contatti</h3>
+        <a class="info-card__big" href="tel:+390104044678">+39 010 404 4678</a>
+        <a class="info-card__big info-card__big--sm" href="tel:+393927000728">+39 392 700 0728</a>
+        <a class="info-card__mail" href="mailto:lalocandadelmonte@gmail.com">lalocandadelmonte@gmail.com</a>
+        <a href="#prenota" class="btn btn--solid btn--full">Prenota online</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     FOOTER
+     ================================================================ -->
+<footer class="footer">
+  <div class="footer__inner">
+    <div class="footer__brand">
+      <span class="nav__name nav__name--lg">La Locanda<em>del Monte</em></span>
+      <p>Cucina ligure e panorama a 180° accanto al Santuario di Nostra Signora del Monte, Genova.</p>
+    </div>
+    <nav class="footer__nav" aria-label="Link footer">
+      <a href="#locanda">La Locanda</a>
+      <a href="#galleria">Galleria</a>
+      <a href="#menu">Il Menù</a>
+      <a href="#eventi">Eventi</a>
+      <a href="#prenota">Prenota</a>
+      <a href="#contatti">Contatti</a>
+    </nav>
+    <div class="footer__contact">
+      <a href="tel:+390104044678">+39 010 404 4678</a>
+      <a href="mailto:lalocandadelmonte@gmail.com">lalocandadelmonte@gmail.com</a>
+      <span>Salita N.S. del Monte 13 — Genova</span>
+    </div>
+  </div>
+  <div class="footer__base">
+    <span>© <span id="year"></span> La Locanda del Monte</span>
+    <span>Cucina ligure · Cerimonie · Aperitivi al tramonto</span>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
